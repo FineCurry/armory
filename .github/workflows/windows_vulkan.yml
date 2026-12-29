@@ -27,14 +27,14 @@ jobs:
       run: |
         cd paint
         ../base/make --compile
-    - name: Package build
+    -     - name: Package build
       shell: pwsh
       run: |
         mkdir ArmorPaint
-        Copy-Item -Path "paint/build/Release/ArmorPaint.exe" -Destination "ArmorPaint/" -ErrorAction SilentlyContinue
-        Copy-Item -Path "paint/build/x64/Release/ArmorPaint.exe" -Destination "ArmorPaint/" -ErrorAction SilentlyContinue
-        Copy-Item -Path "paint/data" -Destination "ArmorPaint/data" -Recurse
-        Copy-Item -Path "base/data/*" -Destination "ArmorPaint/data/" -Recurse -Force
+        Get-ChildItem -Path "paint/build" -Filter "*.exe" -Recurse | Copy-Item -Destination "ArmorPaint/"
+        if (Test-Path "paint/build/data") { Copy-Item -Path "paint/build/data" -Destination "ArmorPaint/data" -Recurse }
+        if (Test-Path "paint/build/x64/Release/data") { Copy-Item -Path "paint/build/x64/Release/data" -Destination "ArmorPaint/data" -Recurse }
+        if (Test-Path "paint/build/Release/data") { Copy-Item -Path "paint/build/Release/data" -Destination "ArmorPaint/data" -Recurse }
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
