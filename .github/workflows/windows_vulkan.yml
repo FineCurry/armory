@@ -15,7 +15,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Install Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
       with:
@@ -27,3 +27,16 @@ jobs:
       run: |
         cd paint
         ../base/make --compile
+    - name: Package build
+      shell: pwsh
+      run: |
+        mkdir ArmorPaint
+        Copy-Item -Path "paint/build/Release/ArmorPaint.exe" -Destination "ArmorPaint/" -ErrorAction SilentlyContinue
+        Copy-Item -Path "paint/build/x64/Release/ArmorPaint.exe" -Destination "ArmorPaint/" -ErrorAction SilentlyContinue
+        Copy-Item -Path "paint/data" -Destination "ArmorPaint/data" -Recurse
+        Copy-Item -Path "base/data/*" -Destination "ArmorPaint/data/" -Recurse -Force
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ArmorPaint-Windows-Vulkan
+        path: ArmorPaint/
