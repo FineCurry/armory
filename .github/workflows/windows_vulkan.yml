@@ -32,9 +32,8 @@ jobs:
       run: |
         mkdir ArmorPaint
         Get-ChildItem -Path "paint/build" -Filter "*.exe" -Recurse | Copy-Item -Destination "ArmorPaint/"
-        if (Test-Path "paint/build/data") { Copy-Item -Path "paint/build/data" -Destination "ArmorPaint/data" -Recurse }
-        if (Test-Path "paint/build/x64/Release/data") { Copy-Item -Path "paint/build/x64/Release/data" -Destination "ArmorPaint/data" -Recurse }
-        if (Test-Path "paint/build/Release/data") { Copy-Item -Path "paint/build/Release/data" -Destination "ArmorPaint/data" -Recurse }
+        $dataDir = Get-ChildItem -Path "paint/build" -Filter "data" -Directory -Recurse | Select-Object -First 1
+        if ($dataDir) { Copy-Item -Path $dataDir.FullName -Destination "ArmorPaint/data" -Recurse }
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
