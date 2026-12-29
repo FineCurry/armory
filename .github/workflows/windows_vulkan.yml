@@ -27,7 +27,7 @@ jobs:
       run: |
         cd paint
         ../base/make --compile
-    -     - name: Package build
+    - name: Package build
       shell: pwsh
       run: |
         mkdir ArmorPaint
